@@ -77,7 +77,7 @@ export function CropModal({
               step={0.05}
               value={zoom}
               onChange={(e) => setZoom(Number(e.target.value))}
-              className="h-1.5 w-full cursor-pointer accent-indigo-500"
+              className="h-1.5 w-full cursor-pointer accent-emerald-500"
               aria-label="Zoom level"
             />
             <ZoomIn className="h-4 w-4 shrink-0 text-zinc-400" />

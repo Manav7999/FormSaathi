@@ -28,7 +28,7 @@ const statusStyles: Record<DeadlineStatus, string> = {
   'Closing in 3 Days':
     'border-amber-500/30 bg-amber-500/15 text-amber-700 dark:text-amber-400',
   Upcoming:
-    'border-indigo-500/25 bg-indigo-500/10 text-indigo-700 dark:text-indigo-400',
+    'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
 };
 
 export function DeadlineCard({ item, bookmarked, onToggleBookmark }: DeadlineCardProps) {
@@ -61,7 +61,7 @@ export function DeadlineCard({ item, bookmarked, onToggleBookmark }: DeadlineCar
             aria-label={bookmarked ? 'Remove reminder bookmark' : 'Bookmark and remind me'}
             className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition ${
               bookmarked
-                ? 'border-indigo-500/40 bg-indigo-500/15 text-indigo-600 dark:text-indigo-400'
+                ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
                 : 'border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
             }`}
           >
@@ -89,7 +89,7 @@ export function DeadlineCard({ item, bookmarked, onToggleBookmark }: DeadlineCar
 
         <dl className="mt-4 grid grid-cols-1 gap-2 text-xs text-zinc-600 sm:grid-cols-2 dark:text-zinc-300">
           <div className="flex items-center gap-1.5">
-            <Calendar className="h-3.5 w-3.5 shrink-0 text-indigo-500" />
+            <Calendar className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
             <span>
               Last Date:{' '}
               <strong className="text-zinc-900 dark:text-zinc-100">
@@ -127,7 +127,7 @@ export function DeadlineCard({ item, bookmarked, onToggleBookmark }: DeadlineCar
             to={`/resizer?exam=${item.presetId}`}
             className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-semibold text-zinc-800 transition dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
           >
-            <FileImage className="h-3.5 w-3.5 text-indigo-500" />
+            <FileImage className="h-3.5 w-3.5 text-emerald-500" />
             Resize Docs
           </Link>
         )}

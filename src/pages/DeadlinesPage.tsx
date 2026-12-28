@@ -124,7 +124,7 @@ export function DeadlinesPage() {
             placeholder="Search exam name, board, or qualification (e.g. 12th Pass, Banking, UPSC)..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2.5 pl-10 pr-4 text-sm outline-none focus:border-indigo-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+            className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2.5 pl-10 pr-4 text-sm outline-none focus:border-emerald-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
           />
         </div>
 
@@ -136,7 +136,7 @@ export function DeadlinesPage() {
               onClick={() => setCategory(cat)}
               className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition ${
                 category === cat
-                  ? 'border-indigo-500 bg-indigo-600 text-white'
+                  ? 'border-emerald-500 bg-emerald-600 text-white'
                   : 'border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300'
               }`}
             >
@@ -175,7 +175,7 @@ export function DeadlinesPage() {
         <div className="space-y-6">
           {groupedByMonth.map(([monthLabel, monthItems]) => (
             <div key={monthLabel} className="space-y-3">
-              <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                 <CalendarDays className="h-4 w-4" />
                 {monthLabel}
               </h2>
@@ -206,13 +206,13 @@ export function DeadlinesPage() {
             placeholder="e.g. Download SSC Admit Card"
             value={remTitle}
             onChange={(e) => setRemTitle(e.target.value)}
-            className="flex-1 rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-sm outline-none focus:border-indigo-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+            className="flex-1 rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-sm outline-none focus:border-emerald-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
           />
           <input
             type="date"
             value={remDate}
             onChange={(e) => setRemDate(e.target.value)}
-            className="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-sm outline-none focus:border-indigo-500 sm:w-auto dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+            className="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-sm outline-none focus:border-emerald-500 sm:w-auto dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
           />
           <button
             type="submit"

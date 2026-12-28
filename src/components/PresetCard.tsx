@@ -14,7 +14,7 @@ export function PresetCard({ preset, onSelect, active }: PresetCardProps) {
       onClick={() => onSelect(preset.id)}
       className={`group flex h-full w-full flex-col justify-between rounded-2xl border p-4 text-left transition ${
         active
-          ? 'border-indigo-500 bg-indigo-500/10'
+          ? 'border-emerald-500 bg-emerald-500/10'
           : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/70'
       }`}
     >
@@ -24,7 +24,7 @@ export function PresetCard({ preset, onSelect, active }: PresetCardProps) {
             {preset.category}
           </span>
           {active ? (
-            <CheckCircle2 className="h-4 w-4 text-indigo-500" />
+            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
           ) : (
             <ArrowRight className="h-4 w-4 text-zinc-400 transition" />
           )}

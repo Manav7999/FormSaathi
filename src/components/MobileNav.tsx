@@ -23,7 +23,7 @@ export function MobileNav() {
             className={({ isActive }) =>
               `flex flex-col items-center gap-1 rounded-xl py-1.5 text-[11px] font-medium transition ${
                 isActive
-                  ? 'text-indigo-600 dark:text-indigo-400'
+                  ? 'text-emerald-600 dark:text-emerald-400'
                   : 'text-zinc-500 dark:text-zinc-400'
               }`
             }
@@ -32,7 +32,7 @@ export function MobileNav() {
               <>
                 <span
                   className={`flex h-7 w-12 items-center justify-center rounded-full transition ${
-                    isActive ? 'bg-indigo-500/15' : ''
+                    isActive ? 'bg-emerald-500/15' : ''
                   }`}
                 >
                   <Icon className="h-4.5 w-4.5" />

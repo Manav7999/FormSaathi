@@ -166,7 +166,7 @@ export function PdfToolsPage() {
                     <div className="flex min-w-0 items-center gap-3">
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
                         {item.kind === 'pdf' ? (
-                          <FileText className="h-4 w-4 text-indigo-500" />
+                          <FileText className="h-4 w-4 text-emerald-500" />
                         ) : (
                           <FileImage className="h-4 w-4 text-emerald-500" />
                         )}
@@ -241,7 +241,7 @@ export function PdfToolsPage() {
                   onClick={() => setTargetLimitKB(kb)}
                   className={`rounded-xl border px-3 py-2.5 text-sm font-semibold transition ${
                     targetLimitKB === kb
-                      ? 'border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
+                      ? 'border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                       : 'border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300'
                   }`}
                 >
@@ -254,7 +254,7 @@ export function PdfToolsPage() {
               type="button"
               disabled={items.length === 0 || processing}
               onClick={handleProcess}
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-45"
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-45"
             >
               {processing ? (
                 <>

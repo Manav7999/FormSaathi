@@ -30,7 +30,7 @@ export function StampControls({ stamp, onChange, suggested }: StampControlsProps
           type="checkbox"
           checked={stamp.enabled}
           onChange={(e) => onChange({ ...stamp, enabled: e.target.checked })}
-          className="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded accent-indigo-500"
+          className="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded accent-emerald-500"
         />
       </label>
 
@@ -46,7 +46,7 @@ export function StampControls({ stamp, onChange, suggested }: StampControlsProps
               placeholder="e.g. RAHUL SHARMA"
               value={stamp.name}
               onChange={(e) => onChange({ ...stamp, name: e.target.value })}
-              className="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-indigo-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+              className="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
             />
           </label>
 
@@ -59,7 +59,7 @@ export function StampControls({ stamp, onChange, suggested }: StampControlsProps
               type="date"
               value={stamp.dateOfPhoto}
               onChange={(e) => onChange({ ...stamp, dateOfPhoto: e.target.value })}
-              className="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-indigo-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+              className="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
             />
           </label>
         </div>

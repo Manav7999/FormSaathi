@@ -5,7 +5,7 @@
       <stop offset="100%" stop-color="#09090b" />
     </linearGradient>
     <linearGradient id="accent" x1="120" y1="100" x2="392" y2="412" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="0%" stop-color="#34d399" />
       <stop offset="100%" stop-color="#10b981" />
     </linearGradient>
   </defs>
@@ -15,7 +15,7 @@
   <path d="M288 116v72h72" stroke="url(#accent)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
   <circle cx="222" cy="248" r="26" fill="#e4e4e7" />
   <path d="M180 318c0-24 19-40 42-40s42 16 42 40" stroke="#e4e4e7" stroke-width="18" stroke-linecap="round" />
-  <rect x="280" y="246" width="44" height="16" rx="8" fill="#6366f1" />
+  <rect x="280" y="246" width="44" height="16" rx="8" fill="#10b981" />
   <rect x="280" y="280" width="32" height="16" rx="8" fill="#10b981" />
   <circle cx="352" cy="356" r="56" fill="#10b981" stroke="#09090b" stroke-width="16" />
   <path d="m328 356 17 17 34-36" stroke="#09090b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />

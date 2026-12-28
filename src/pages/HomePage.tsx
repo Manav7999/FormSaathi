@@ -29,7 +29,7 @@ export function HomePage() {
         <div className="relative max-w-3xl">
           <h1 className="text-2xl font-extrabold tracking-tight text-zinc-950 sm:text-5xl dark:text-zinc-50">
             Exam forms ready in{' '}
-            <span className="bg-gradient-to-r from-indigo-500 to-emerald-500 bg-clip-text text-transparent">
+            <span className="text-emerald-600 dark:text-emerald-400">
               one click.
             </span>
           </h1>
@@ -50,7 +50,7 @@ export function HomePage() {
                   to={`/resizer?exam=${preset.id}`}
                   className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5 text-xs font-semibold text-zinc-800 transition dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200"
                 >
-                  <Sparkles className="h-3 w-3 text-indigo-500" />
+                  <Sparkles className="h-3 w-3 text-emerald-500" />
                   {preset.shortName}
                 </Link>
               ))}
@@ -63,10 +63,10 @@ export function HomePage() {
       <section className="grid gap-4 md:grid-cols-2">
         <Link
           to="/resizer"
-          className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-indigo-500/30 bg-gradient-to-br from-indigo-500/10 via-white to-white p-6 transition dark:from-indigo-500/15 dark:via-zinc-900 dark:to-zinc-900 sm:p-7"
+          className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-white to-white p-6 transition dark:from-emerald-500/15 dark:via-zinc-900 dark:to-zinc-900 sm:p-7"
         >
           <div>
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-600 text-white sm:h-12 sm:w-12">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-600 text-white sm:h-12 sm:w-12">
               <FileImage className="h-6 w-6" />
             </div>
             <h2 className="mt-5 text-xl font-bold text-zinc-950 dark:text-zinc-50">
@@ -78,10 +78,10 @@ export function HomePage() {
             </p>
           </div>
           <div className="mt-6 flex items-center justify-between">
-            <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
+            <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
               Photo • Signature • Custom KB
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white transition">
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white transition">
               Open Tool <ArrowRight className="h-3.5 w-3.5" />
             </span>
           </div>
@@ -189,7 +189,7 @@ export function HomePage() {
           </h2>
           <Link
             to="/resizer"
-            className="text-xs font-semibold text-indigo-600 dark:text-indigo-400"
+            className="text-xs font-semibold text-emerald-600 dark:text-emerald-400"
           >
             All {EXAM_PRESETS.length} exams →
           </Link>

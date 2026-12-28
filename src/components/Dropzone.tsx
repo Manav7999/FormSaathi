@@ -51,7 +51,7 @@ export function Dropzone({
         compact ? 'px-4 py-7' : 'px-6 py-12'
       } ${
         dragging
-          ? 'border-indigo-500 bg-indigo-500/10'
+          ? 'border-emerald-500 bg-emerald-500/10'
           : 'border-zinc-300 bg-zinc-50/80 dark:border-zinc-700 dark:bg-zinc-900/50'
       }`}
     >
@@ -66,7 +66,7 @@ export function Dropzone({
           e.target.value = '';
         }}
       />
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-600 transition dark:bg-indigo-500/15 dark:text-indigo-400">
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 transition dark:bg-emerald-500/15 dark:text-emerald-400">
         <UploadCloud className="h-6 w-6" />
       </div>
       <p className="w-full max-w-full truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">

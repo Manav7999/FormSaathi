@@ -271,7 +271,7 @@ export function ResizerPage() {
                   placeholder="Search SSC, UPSC, IBPS, Railway, NEET..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm outline-none focus:border-indigo-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                  className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm outline-none focus:border-emerald-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
                 />
               </div>
               <div className="max-h-64 overflow-y-auto p-1.5">
@@ -287,7 +287,7 @@ export function ResizerPage() {
                       onClick={() => handleSelectPreset(preset.id)}
                       className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition ${
                         preset.id === selectedPresetId
-                          ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
+                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                           : ''
                       }`}
                     >
@@ -359,7 +359,7 @@ export function ResizerPage() {
 
       {/* Custom Mode Inputs */}
       {docTab === 'custom' && (
-        <div className="grid grid-cols-2 gap-3 rounded-2xl border border-indigo-500/25 bg-indigo-500/5 p-3.5 sm:p-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 rounded-2xl border border-emerald-500/25 bg-emerald-500/5 p-3.5 sm:p-4 lg:grid-cols-5">
           <label className="block">
             <span className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
               Width (px)
@@ -466,7 +466,7 @@ export function ResizerPage() {
                 onClick={() => setCropModalOpen(true)}
                 className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-900 transition dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
               >
-                <Crop className="h-4 w-4 text-indigo-500" />
+                <Crop className="h-4 w-4 text-emerald-500" />
                 Adjust Crop
               </button>
               <button
@@ -515,7 +515,7 @@ export function ResizerPage() {
                   Live Output Preview
                 </h2>
                 {processing && (
-                  <span className="text-xs font-medium text-indigo-500">Optimizing...</span>
+                  <span className="text-xs font-medium text-emerald-500">Optimizing...</span>
                 )}
                 {!processing && result && (
                   <span
@@ -602,7 +602,7 @@ export function ResizerPage() {
               type="button"
               disabled={!result || processing}
               onClick={handleDownload}
-              className="mt-5 inline-flex w-full min-w-0 items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-45"
+              className="mt-5 inline-flex w-full min-w-0 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Download className="h-4 w-4 shrink-0" />
               <span className="truncate">
