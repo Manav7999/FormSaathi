@@ -51,7 +51,7 @@ function slugify(value: string): string {
 
 export function AdminPage() {
   const [session, setSession] = useState<Session | null>(null);
-  const [checkingAuth, setCheckingAuth] = useState(true);
+  const [checkingAuth, setCheckingAuth] = useState(Boolean(supabase));
 
   // Login form state
   const [email, setEmail] = useState('');
@@ -84,10 +84,7 @@ export function AdminPage() {
   };
 
   useEffect(() => {
-    if (!supabase) {
-      setCheckingAuth(false);
-      return;
-    }
+    if (!supabase) return;
 
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session);
