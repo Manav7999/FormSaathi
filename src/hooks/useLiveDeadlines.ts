@@ -35,8 +35,8 @@ export function useLiveDeadlines() {
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
-  const loadFeed = async () => {
-    setRefreshing(true);
+  const loadFeed = async (showSpinner = false) => {
+    if (showSpinner) setRefreshing(true);
     try {
       const res = await fetch(`/data/deadlines.json?t=${Date.now()}`, {
         cache: 'no-store',
@@ -50,13 +50,27 @@ export function useLiveDeadlines() {
     } catch {
       // Keep bundled fallback when offline
     } finally {
-      setRefreshing(false);
+      if (showSpinner) setRefreshing(false);
     }
   };
 
   useEffect(() => {
-    void loadFeed();
+    let active = true;
+    fetch(`/data/deadlines.json?t=${Date.now()}`, { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((feed: DeadlinesFeed | null) => {
+        if (active && feed && Array.isArray(feed.items) && feed.items.length > 0) {
+          setItems(hydrateItems(feed.items));
+          setLastUpdated(feed.lastUpdated || null);
+        }
+      })
+      .catch(() => {
+        // Keep bundled fallback when offline
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
-  return { items, lastUpdated, refreshing, refresh: loadFeed };
+  return { items, lastUpdated, refreshing, refresh: () => loadFeed(true) };
 }
