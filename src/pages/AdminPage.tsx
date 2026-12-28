@@ -439,7 +439,7 @@ export function AdminPage() {
       </form>
 
       {/* Live Entries Table */}
-      <section className="portal-panel">
+      <section className="portal-panel min-w-0 overflow-hidden">
         <div className="portal-header-bar bg-zinc-900">
           Live Database Records ({items.length})
         </div>

@@ -39,12 +39,12 @@ export function App() {
 
   return (
     <BrowserRouter>
-      <div className="flex min-h-screen flex-col bg-zinc-100 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-100">
+      <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-zinc-100 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-100">
         <Header theme={theme} onToggleTheme={toggleTheme} />
 
         <main
           id="main-content"
-          className="mx-auto w-full max-w-6xl flex-1 px-3 pt-4 pb-8 sm:px-5 md:pb-10"
+          className="mx-auto w-full min-w-0 max-w-6xl flex-1 px-3 pt-4 pb-8 sm:px-5 md:pb-10"
         >
           <Routes>
             <Route path="/" element={<HomePage />} />

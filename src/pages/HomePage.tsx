@@ -15,11 +15,11 @@ export function HomePage() {
   return (
     <div className="space-y-4 pb-6">
       {/* Classic Govt Portal Scrolling Notice Bar */}
-      <div className="flex items-stretch overflow-hidden border border-zinc-400 bg-white dark:border-zinc-700 dark:bg-zinc-900">
+      <div className="flex w-full min-w-0 items-stretch overflow-hidden border border-zinc-400 bg-white dark:border-zinc-700 dark:bg-zinc-900">
         <div className="flex shrink-0 items-center bg-red-700 px-2.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-white sm:px-3 sm:text-[11px]">
           Latest
         </div>
-        <div className="relative flex flex-1 items-center overflow-hidden px-3 py-1.5 text-xs">
+        <div className="relative flex min-w-0 flex-1 items-center overflow-hidden px-3 py-1.5 text-xs">
           <div className="animate-govt-marquee flex items-center gap-8">
             {[...marqueeItems, ...marqueeItems].map((item, idx) => (
               <a
@@ -38,11 +38,11 @@ export function HomePage() {
       </div>
 
       {/* Main 2-column Govt Portal Layout */}
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid min-w-0 gap-4 lg:grid-cols-12">
         {/* Left / Primary Content */}
-        <div className="space-y-4 lg:col-span-8">
+        <div className="min-w-0 space-y-4 lg:col-span-8">
           {/* Latest Notifications & Deadlines Table */}
-          <section className="portal-panel">
+          <section className="portal-panel min-w-0 overflow-hidden">
             <div className="portal-header-bar flex items-center justify-between gap-2">
               <span>Latest Notifications &amp; Deadlines</span>
               <Link to="/deadlines" className="text-[11px] font-bold underline">
@@ -172,14 +172,14 @@ export function HomePage() {
           </section>
 
           {/* Standard Exam Photo / Signature Spec Reference Table */}
-          <section className="portal-panel">
+          <section className="portal-panel min-w-0 overflow-hidden">
             <div className="portal-header-bar flex items-center justify-between gap-2 bg-zinc-900">
               <span>Document Size Guidelines</span>
               <Link to="/resizer" className="text-[11px] font-bold underline">
                 Open Tool
               </Link>
             </div>
-            <div className="overflow-x-auto">
+            <div className="w-full min-w-0 overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-zinc-300 bg-zinc-100 text-[11px] uppercase text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
@@ -229,7 +229,7 @@ export function HomePage() {
         </div>
 
         {/* Right Sidebar */}
-        <aside className="space-y-4 lg:col-span-4">
+        <aside className="min-w-0 space-y-4 lg:col-span-4">
           {/* Quick Services */}
           <section className="portal-panel">
             <div className="portal-header-bar">Quick Online Services</div>

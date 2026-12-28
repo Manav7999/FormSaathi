@@ -225,9 +225,9 @@ export function ResizerPage() {
           )}
         </div>
 
-        <div className="grid gap-4 p-3.5 sm:p-4 lg:grid-cols-12">
+        <div className="grid min-w-0 gap-4 p-3.5 sm:p-4 lg:grid-cols-12">
           {/* Exam Preset Selector */}
-          <div className="relative lg:col-span-6">
+          <div className="relative min-w-0 lg:col-span-6">
             <label className="mb-1 block text-[11px] font-bold uppercase text-zinc-700 dark:text-zinc-300">
               Exam Name
             </label>
@@ -301,7 +301,7 @@ export function ResizerPage() {
           </div>
 
           {/* Document Mode */}
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <span className="mb-1 block text-[11px] font-bold uppercase text-zinc-700 dark:text-zinc-300">
               Document Type
             </span>
@@ -334,7 +334,7 @@ export function ResizerPage() {
           </div>
 
           {/* Spec Table Strip */}
-          <div className="lg:col-span-12">
+          <div className="min-w-0 overflow-x-auto lg:col-span-12">
             <table className="w-full border-collapse border border-zinc-300 text-xs dark:border-zinc-700">
               <tbody>
                 <tr className="bg-zinc-100 dark:bg-zinc-800">
@@ -465,8 +465,8 @@ export function ResizerPage() {
       )}
 
       {/* Steps 2 & 3 */}
-      <div className="grid gap-4 lg:grid-cols-12">
-        <section className="portal-panel lg:col-span-6">
+      <div className="grid min-w-0 gap-4 lg:grid-cols-12">
+        <section className="portal-panel min-w-0 lg:col-span-6">
           <div className="portal-header-bar bg-zinc-900">2. Upload &amp; Adjust Image</div>
           <div className="space-y-3 p-3.5 sm:p-4">
             <Dropzone
@@ -533,7 +533,7 @@ export function ResizerPage() {
           </div>
         </section>
 
-        <section className="portal-panel flex flex-col lg:col-span-6">
+        <section className="portal-panel flex min-w-0 flex-col lg:col-span-6">
           <div className="portal-header-bar flex flex-wrap items-center justify-between gap-2">
             <span>3. Output Preview &amp; Download</span>
             {processing && <span className="text-[10px] font-bold">PROCESSING...</span>}

@@ -11,10 +11,12 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 
   body {
     overflow-x: hidden;
+    max-width: 100%;
   }
 }
 

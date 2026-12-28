@@ -117,8 +117,8 @@ export function PdfToolsPage() {
   const totalInputBytes = items.reduce((sum, i) => sum + i.sizeBytes, 0);
 
   return (
-    <div className="grid gap-4 pb-6 lg:grid-cols-12">
-      <section className="portal-panel lg:col-span-7">
+    <div className="grid min-w-0 gap-4 pb-6 lg:grid-cols-12">
+      <section className="portal-panel min-w-0 lg:col-span-7">
         <div className="portal-header-bar bg-zinc-900">1. Add PDFs or Images to Merge</div>
         <div className="space-y-3 p-3.5 sm:p-4">
           <Dropzone
@@ -209,7 +209,7 @@ export function PdfToolsPage() {
         </div>
       </section>
 
-      <section className="portal-panel lg:col-span-5">
+      <section className="portal-panel min-w-0 lg:col-span-5">
         <div className="portal-header-bar">2. Select Size Limit &amp; Generate</div>
         <div className="space-y-4 p-3.5 sm:p-4">
           <div className="grid grid-cols-2 gap-2">
