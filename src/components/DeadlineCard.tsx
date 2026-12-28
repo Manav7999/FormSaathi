@@ -121,6 +121,17 @@ export function DeadlineCard({ item, bookmarked, onToggleBookmark }: DeadlineCar
           Official Portal
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
+        {item.admitCardUrl && (
+          <a
+            href={item.admitCardUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white"
+          >
+            Admit Card
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        )}
         {item.presetId && (
           <Link
             to={`/resizer?exam=${item.presetId}`}

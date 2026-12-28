@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 import { getStoredTheme, setStoredTheme, type ThemeMode } from './lib/storage';
 import { Header } from './components/Header';
@@ -9,6 +9,7 @@ import { HomePage } from './pages/HomePage';
 import { ResizerPage } from './pages/ResizerPage';
 import { PdfToolsPage } from './pages/PdfToolsPage';
 import { DeadlinesPage } from './pages/DeadlinesPage';
+import { AdminPage } from './pages/AdminPage';
 
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => getStoredTheme());
@@ -41,6 +42,7 @@ export function App() {
             <Route path="/resizer" element={<ResizerPage />} />
             <Route path="/pdf-tools" element={<PdfToolsPage />} />
             <Route path="/deadlines" element={<DeadlinesPage />} />
+            <Route path="/admin" element={<AdminPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
@@ -52,7 +54,10 @@ export function App() {
                 Form<span className="text-emerald-600 dark:text-emerald-400">Saathi</span>
               </p>
               <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                Exam Form &amp; Document Helper
+                Exam Form &amp; Document Helper •{' '}
+                <Link to="/admin" className="text-emerald-600 dark:text-emerald-400">
+                  Admin
+                </Link>
               </p>
             </div>
             <button

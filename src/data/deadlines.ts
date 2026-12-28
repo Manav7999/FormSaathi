@@ -16,6 +16,7 @@ export interface RawDeadlineItem {
   startDate: string; // ISO date YYYY-MM-DD
   qualification: string;
   officialUrl: string;
+  admitCardUrl?: string;
   feeSummary: string;
   vacancies?: string;
   presetId?: string;
