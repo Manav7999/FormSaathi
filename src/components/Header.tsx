@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import {
   CalendarDays,
@@ -22,8 +23,35 @@ const navItems = [
 ];
 
 export function Header({ theme, onToggleTheme }: HeaderProps) {
+  const [visible, setVisible] = useState(true);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      const diff = currentY - lastScrollY.current;
+
+      if (currentY < 64) {
+        setVisible(true);
+      } else if (diff > 6) {
+        setVisible(false);
+      } else if (diff < -6) {
+        setVisible(true);
+      }
+
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/85 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/85">
+    <header
+      className={`sticky top-0 z-40 border-b border-zinc-200/80 bg-white/85 backdrop-blur-md transition-transform duration-200 dark:border-zinc-800/80 dark:bg-zinc-950/85 ${
+        visible ? 'translate-y-0' : '-translate-y-full'
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         {/* Brand */}
         <Link to="/" className="flex items-center gap-2.5 group">
