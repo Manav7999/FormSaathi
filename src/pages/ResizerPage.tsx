@@ -287,17 +287,27 @@ export function ResizerPage() {
                       onClick={() => handleSelectPreset(preset.id)}
                       className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition ${
                         preset.id === selectedPresetId
-                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                          ? 'bg-emerald-600 text-white'
                           : ''
                       }`}
                     >
                       <div>
                         <p className="text-sm font-semibold">{preset.shortName}</p>
-                        <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                        <p
+                          className={`text-[11px] ${
+                            preset.id === selectedPresetId
+                              ? 'text-emerald-100'
+                              : 'text-zinc-500 dark:text-zinc-400'
+                          }`}
+                        >
                           {preset.conductingBody}
                         </p>
                       </div>
-                      <span className="font-mono text-[11px] text-zinc-500">
+                      <span
+                        className={`font-mono text-[11px] ${
+                          preset.id === selectedPresetId ? 'text-white' : 'text-zinc-500'
+                        }`}
+                      >
                         {preset.photo.minKB}-{preset.photo.maxKB}KB
                       </span>
                     </button>
@@ -521,7 +531,7 @@ export function ResizerPage() {
                   <span
                     className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                       result.withinRange
-                        ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+                        ? 'border-emerald-600 bg-emerald-600 text-white'
                         : 'border-amber-500/30 bg-amber-500/15 text-amber-700 dark:text-amber-400'
                     }`}
                   >

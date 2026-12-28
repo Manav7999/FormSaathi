@@ -66,7 +66,7 @@ export function Dropzone({
           e.target.value = '';
         }}
       />
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 transition dark:bg-emerald-500/15 dark:text-emerald-400">
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-white transition">
         <UploadCloud className="h-6 w-6" />
       </div>
       <p className="w-full max-w-full truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">

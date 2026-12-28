@@ -241,7 +241,7 @@ export function PdfToolsPage() {
                   onClick={() => setTargetLimitKB(kb)}
                   className={`rounded-xl border px-3 py-2.5 text-sm font-semibold transition ${
                     targetLimitKB === kb
-                      ? 'border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                      ? 'border-emerald-600 bg-emerald-600 text-white'
                       : 'border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300'
                   }`}
                 >

@@ -23,12 +23,10 @@ interface DeadlineCardProps {
 }
 
 const statusStyles: Record<DeadlineStatus, string> = {
-  'Open Now':
-    'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
+  'Open Now': 'border-emerald-600 bg-emerald-600 text-white',
   'Closing in 3 Days':
     'border-amber-500/30 bg-amber-500/15 text-amber-700 dark:text-amber-400',
-  Upcoming:
-    'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
+  Upcoming: 'border-emerald-600 bg-emerald-600 text-white',
 };
 
 export function DeadlineCard({ item, bookmarked, onToggleBookmark }: DeadlineCardProps) {
@@ -61,7 +59,7 @@ export function DeadlineCard({ item, bookmarked, onToggleBookmark }: DeadlineCar
             aria-label={bookmarked ? 'Remove reminder bookmark' : 'Bookmark and remind me'}
             className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition ${
               bookmarked
-                ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                ? 'border-emerald-600 bg-emerald-600 text-white'
                 : 'border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
             }`}
           >

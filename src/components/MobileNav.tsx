@@ -32,7 +32,7 @@ export function MobileNav() {
               <>
                 <span
                   className={`flex h-7 w-12 items-center justify-center rounded-full transition ${
-                    isActive ? 'bg-emerald-500/15' : ''
+                    isActive ? 'bg-emerald-600 text-white' : ''
                   }`}
                 >
                   <Icon className="h-4.5 w-4.5" />

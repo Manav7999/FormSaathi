@@ -142,7 +142,7 @@ export function SmartAssistant() {
                           key={`${msg.id}-${action.to}-${action.label}`}
                           to={action.to}
                           onClick={() => setOpen(false)}
-                          className="inline-flex items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400"
+                          className="inline-flex items-center gap-1 rounded-full border border-emerald-600 bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white"
                         >
                           {action.label}
                           <ArrowRight className="h-3 w-3" />
