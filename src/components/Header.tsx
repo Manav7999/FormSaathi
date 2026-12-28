@@ -34,7 +34,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           />
           <div className="flex flex-col leading-none">
             <span className="text-lg font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">
-              Form<span className="text-indigo-500 dark:text-indigo-400">Saathi</span>
+              Form<span className="text-emerald-600 dark:text-emerald-400">Saathi</span>
             </span>
             <span className="text-[10px] font-medium tracking-wide text-zinc-500 dark:text-zinc-400">
               EXAM DOC HELPER
