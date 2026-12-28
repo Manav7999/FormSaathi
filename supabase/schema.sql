@@ -19,6 +19,11 @@ create table if not exists public.deadlines (
 
 alter table public.deadlines enable row level security;
 
+-- Explicit table grants required for API access
+grant usage on schema public to anon, authenticated;
+grant select on table public.deadlines to anon, authenticated;
+grant insert, update, delete on table public.deadlines to authenticated;
+
 -- Public read access for all visitors
 drop policy if exists "Public can read deadlines" on public.deadlines;
 create policy "Public can read deadlines"
