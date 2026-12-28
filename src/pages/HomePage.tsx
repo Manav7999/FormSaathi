@@ -8,18 +8,20 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { EXAM_PRESETS, POPULAR_PRESETS } from '../data/examPresets';
-import { DEADLINES, formatIndianDate } from '../data/deadlines';
+import { formatIndianDate } from '../data/deadlines';
+import { useLiveDeadlines } from '../hooks/useLiveDeadlines';
 import { getRecentPresetIds } from '../lib/storage';
 import { PresetCard } from '../components/PresetCard';
 
 export function HomePage() {
   const navigate = useNavigate();
+  const { items: liveDeadlines } = useLiveDeadlines();
   const recentIds = getRecentPresetIds();
   const recentPresets = recentIds
     .map((id) => EXAM_PRESETS.find((p) => p.id === id))
     .filter((p): p is (typeof EXAM_PRESETS)[number] => Boolean(p));
 
-  const closingSoon = DEADLINES.filter((d) => d.status === 'Closing in 3 Days').slice(0, 2);
+  const closingSoon = liveDeadlines.filter((d) => d.status === 'Closing in 3 Days').slice(0, 2);
 
   return (
     <div className="space-y-10 pb-8">
@@ -105,7 +107,7 @@ export function HomePage() {
           </div>
           <div className="mt-6 flex items-center justify-between">
             <span className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
-              {DEADLINES.length} Active &amp; Upcoming Forms
+              {liveDeadlines.length} Active &amp; Upcoming Forms
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white transition">
               View Calendar <ArrowRight className="h-3.5 w-3.5" />

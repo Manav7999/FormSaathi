@@ -5,9 +5,9 @@ export type DeadlineCategory =
   | 'Scholarships'
   | 'Internships';
 
-export type DeadlineStatus = 'Open Now' | 'Closing in 3 Days' | 'Upcoming';
+export type DeadlineStatus = 'Open Now' | 'Closing in 3 Days' | 'Upcoming' | 'Closed';
 
-export interface DeadlineItem {
+export interface RawDeadlineItem {
   id: string;
   examName: string;
   conductingBody: string;
@@ -19,6 +19,10 @@ export interface DeadlineItem {
   feeSummary: string;
   vacancies?: string;
   presetId?: string;
+  status?: DeadlineStatus;
+}
+
+export interface DeadlineItem extends RawDeadlineItem {
   status: DeadlineStatus;
 }
 
@@ -208,4 +212,13 @@ export function getDaysRemaining(isoDate: string): number {
   const target = new Date(isoDate + 'T00:00:00');
   const diffMs = target.getTime() - now.getTime();
   return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+}
+
+export function computeDeadlineStatus(startDate: string, lastDate: string): DeadlineStatus {
+  const daysLeft = getDaysRemaining(lastDate);
+  if (daysLeft < 0) return 'Closed';
+  const daysUntilStart = getDaysRemaining(startDate);
+  if (daysUntilStart > 0) return 'Upcoming';
+  if (daysLeft <= 3) return 'Closing in 3 Days';
+  return 'Open Now';
 }

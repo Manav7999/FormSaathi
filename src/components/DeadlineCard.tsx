@@ -27,6 +27,7 @@ const statusStyles: Record<DeadlineStatus, string> = {
   'Closing in 3 Days':
     'border-amber-500/30 bg-amber-500/15 text-amber-700 dark:text-amber-400',
   Upcoming: 'border-emerald-600 bg-emerald-600 text-white',
+  Closed: 'border-zinc-300 bg-zinc-200 text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400',
 };
 
 export function DeadlineCard({ item, bookmarked, onToggleBookmark }: DeadlineCardProps) {

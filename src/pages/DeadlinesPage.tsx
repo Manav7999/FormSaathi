@@ -4,15 +4,16 @@ import {
   CalendarDays,
   List,
   Plus,
+  RefreshCw,
   Search,
   Trash2,
 } from 'lucide-react';
 import {
-  DEADLINES,
   DEADLINE_CATEGORIES,
   formatIndianDate,
   type DeadlineCategory,
 } from '../data/deadlines';
+import { useLiveDeadlines } from '../hooks/useLiveDeadlines';
 import {
   addCustomReminder,
   getBookmarkedIds,
@@ -26,6 +27,7 @@ import { DeadlineCard } from '../components/DeadlineCard';
 type CategoryFilter = 'All' | DeadlineCategory | 'Saved';
 
 export function DeadlinesPage() {
+  const { items: deadlines, lastUpdated, refreshing, refresh } = useLiveDeadlines();
   const [category, setCategory] = useState<CategoryFilter>('All');
   const [search, setSearch] = useState('');
   const [viewMode, setViewMode] = useState<'list' | 'calendar'>('list');
@@ -48,7 +50,7 @@ export function DeadlinesPage() {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return DEADLINES.filter((item) => {
+    return deadlines.filter((item) => {
       if (category === 'Saved' && !bookmarks.includes(item.id)) return false;
       if (category !== 'All' && category !== 'Saved' && item.category !== category) return false;
       if (!q) return true;
@@ -59,7 +61,7 @@ export function DeadlinesPage() {
         item.category.toLowerCase().includes(q)
       );
     }).sort((a, b) => a.lastDate.localeCompare(b.lastDate));
-  }, [category, search, bookmarks]);
+  }, [deadlines, category, search, bookmarks]);
 
   // Group by Month-Year for calendar timeline view
   const groupedByMonth = useMemo(() => {
@@ -84,6 +86,21 @@ export function DeadlinesPage() {
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
             Upcoming Indian exams, scholarships &amp; internships.
           </p>
+          {lastUpdated && (
+            <button
+              type="button"
+              onClick={() => void refresh()}
+              className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400"
+            >
+              <RefreshCw className={`h-3 w-3 ${refreshing ? 'animate-spin' : ''}`} />
+              Updated:{' '}
+              {new Date(lastUpdated).toLocaleDateString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+              })}
+            </button>
+          )}
         </div>
 
         {/* View toggle */}
