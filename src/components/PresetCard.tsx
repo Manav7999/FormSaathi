@@ -1,4 +1,3 @@
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import type { ExamPreset } from '../data/examPresets';
 
 interface PresetCardProps {
@@ -12,37 +11,31 @@ export function PresetCard({ preset, onSelect, active }: PresetCardProps) {
     <button
       type="button"
       onClick={() => onSelect(preset.id)}
-      className={`group flex h-full w-full flex-col justify-between rounded-2xl border p-4 text-left transition ${
+      className={`flex w-full items-center justify-between gap-2 border-b border-zinc-200 px-3 py-2.5 text-left text-xs last:border-b-0 dark:border-zinc-800 ${
         active
-          ? 'border-emerald-500 bg-emerald-500/10'
-          : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/70'
+          ? 'bg-emerald-700 text-white'
+          : 'bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100'
       }`}
     >
-      <div>
-        <div className="flex items-start justify-between gap-2">
-          <span className="rounded-full border border-zinc-200 bg-zinc-100 px-2.5 py-0.5 text-[11px] font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-            {preset.category}
-          </span>
-          {active ? (
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-          ) : (
-            <ArrowRight className="h-4 w-4 text-zinc-400 transition" />
-          )}
-        </div>
-        <h3 className="mt-2.5 text-sm font-bold text-zinc-950 dark:text-zinc-50">
-          {preset.shortName}
-        </h3>
-        <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{preset.conductingBody}</p>
+      <div className="min-w-0">
+        <p className="truncate font-bold">{preset.shortName}</p>
+        <p
+          className={`truncate text-[11px] ${
+            active ? 'text-emerald-100' : 'text-zinc-500 dark:text-zinc-400'
+          }`}
+        >
+          Photo {preset.photo.minKB}-{preset.photo.maxKB}KB • Sig {preset.signature.minKB}-{preset.signature.maxKB}KB
+        </p>
       </div>
-
-      <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-mono text-zinc-600 dark:text-zinc-400">
-        <span className="rounded-md bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
-          Photo: {preset.photo.minKB}-{preset.photo.maxKB}KB
-        </span>
-        <span className="rounded-md bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
-          Sig: {preset.signature.minKB}-{preset.signature.maxKB}KB
-        </span>
-      </div>
+      <span
+        className={`shrink-0 px-2 py-0.5 text-[10px] font-bold uppercase ${
+          active
+            ? 'bg-white text-emerald-800'
+            : 'border border-emerald-700 text-emerald-800 dark:text-emerald-400'
+        }`}
+      >
+        Open
+      </span>
     </button>
   );
 }

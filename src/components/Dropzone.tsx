@@ -47,12 +47,12 @@ export function Dropzone({
         setDragging(false);
         handleFiles(e.dataTransfer.files);
       }}
-      className={`group flex w-full cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed text-center transition ${
-        compact ? 'px-4 py-7' : 'px-6 py-12'
+      className={`flex w-full cursor-pointer flex-col items-center justify-center border-2 border-dashed text-center ${
+        compact ? 'px-4 py-6' : 'px-5 py-10'
       } ${
         dragging
-          ? 'border-emerald-500 bg-emerald-500/10'
-          : 'border-zinc-300 bg-zinc-50/80 dark:border-zinc-700 dark:bg-zinc-900/50'
+          ? 'border-emerald-700 bg-emerald-50 dark:bg-emerald-950/30'
+          : 'border-zinc-400 bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-950'
       }`}
     >
       <input
@@ -66,15 +66,15 @@ export function Dropzone({
           e.target.value = '';
         }}
       />
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-white transition">
-        <UploadCloud className="h-6 w-6" />
+      <div className="mb-2.5 flex h-10 w-10 items-center justify-center bg-emerald-700 text-white">
+        <UploadCloud className="h-5 w-5" />
       </div>
-      <p className="w-full max-w-full truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+      <p className="w-full max-w-full truncate text-sm font-bold text-zinc-950 dark:text-zinc-100">
         {title}
       </p>
-      <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{subtitle}</p>
-      <span className="mt-3 inline-flex items-center rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-        Browse Device
+      <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{subtitle}</p>
+      <span className="mt-3 inline-flex items-center border border-zinc-900 bg-zinc-900 px-3 py-1 text-[11px] font-bold uppercase text-white dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-950">
+        Choose File
       </span>
     </div>
   );

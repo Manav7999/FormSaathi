@@ -17,7 +17,7 @@ interface ChatMessage {
 const WELCOME_MESSAGE: ChatMessage = {
   id: 'welcome',
   sender: 'assistant',
-  text: 'Hi! Main Saathi Assistant hoon. Exam photo/signature size, DOP stamp, PDF compress ya deadlines ke baare mein kuch bhi pooch lo.',
+  text: 'Welcome to FormSaathi Helpdesk. Ask about exam photo/signature sizes, DOP stamp, PDF compression, or live deadlines.',
   actions: [
     { label: 'Doc Resizer', to: '/resizer' },
     { label: 'PDF Tools', to: '/pdf-tools' },
@@ -64,36 +64,28 @@ export function SmartAssistant() {
 
   return (
     <>
-      {/* Floating trigger button */}
       {!open && (
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="Open Saathi Assistant"
-          className="fixed right-4 bottom-20 z-40 inline-flex items-center gap-2 rounded-full border border-emerald-600 bg-emerald-600 px-3.5 py-2.5 text-xs font-bold text-white md:right-6 md:bottom-6 md:px-4 md:py-3 md:text-sm"
+          aria-label="Open Helpdesk Assistant"
+          className="fixed right-3 bottom-16 z-40 inline-flex items-center gap-1.5 border border-zinc-950 bg-emerald-700 px-3 py-2 text-xs font-bold uppercase tracking-wide text-white md:right-5 md:bottom-5 md:px-3.5 md:py-2.5"
         >
-          <Bot className="h-4.5 w-4.5 shrink-0" />
-          <span>Ask Saathi</span>
+          <Bot className="h-4 w-4 shrink-0" />
+          <span>Helpdesk</span>
         </button>
       )}
 
-      {/* Assistant Drawer / Panel */}
       {open && (
-        <div className="fixed inset-x-0 bottom-0 z-50 flex flex-col sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[360px]">
-          <div className="flex max-h-[82vh] flex-col overflow-hidden rounded-t-2xl border border-zinc-200 bg-white sm:max-h-[540px] sm:rounded-2xl dark:border-zinc-800 dark:bg-zinc-950">
-            {/* Header */}
-            <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600 text-white">
-                  <Bot className="h-4.5 w-4.5" />
-                </span>
+        <div className="fixed inset-x-0 bottom-0 z-50 flex flex-col sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[360px]">
+          <div className="flex max-h-[82vh] flex-col overflow-hidden border-2 border-zinc-900 bg-white sm:max-h-[520px] dark:border-zinc-600 dark:bg-zinc-900">
+            {/* Header Bar */}
+            <div className="flex items-center justify-between bg-emerald-700 px-3.5 py-2.5 text-white">
+              <div className="flex items-center gap-2">
+                <Bot className="h-4 w-4" />
                 <div className="leading-tight">
-                  <p className="text-sm font-bold text-zinc-950 dark:text-zinc-50">
-                    Saathi <span className="text-emerald-600 dark:text-emerald-400">Assistant</span>
-                  </p>
-                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                    Instant exam &amp; form helper
-                  </p>
+                  <p className="text-xs font-bold uppercase tracking-wide">Saathi Helpdesk</p>
+                  <p className="text-[10px] text-emerald-100">Exam &amp; Form Support</p>
                 </div>
               </div>
 
@@ -102,47 +94,46 @@ export function SmartAssistant() {
                   type="button"
                   onClick={() => setMessages([WELCOME_MESSAGE])}
                   aria-label="Reset chat"
-                  title="Reset chat"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 dark:text-zinc-400"
+                  className="border border-emerald-500 p-1 text-white"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  aria-label="Close assistant"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 dark:text-zinc-400"
+                  aria-label="Close helpdesk"
+                  className="border border-emerald-500 p-1 text-white"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
 
             {/* Messages */}
-            <div className="flex-1 space-y-3 overflow-y-auto px-4 py-3.5">
+            <div className="flex-1 space-y-2.5 overflow-y-auto bg-zinc-50 px-3.5 py-3 dark:bg-zinc-950">
               {messages.map((msg) => (
                 <div
                   key={msg.id}
                   className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
                 >
                   <div
-                    className={`max-w-[88%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed sm:text-[13px] ${
+                    className={`max-w-[90%] whitespace-pre-line border px-3 py-2 text-xs leading-relaxed ${
                       msg.sender === 'user'
-                        ? 'bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950'
-                        : 'border border-zinc-200 bg-zinc-50 text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100'
+                        ? 'border-zinc-950 bg-zinc-950 text-white dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-950'
+                        : 'border-zinc-300 bg-white text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100'
                     }`}
                   >
                     {msg.text}
                   </div>
 
                   {msg.actions && msg.actions.length > 0 && (
-                    <div className="mt-2 flex flex-wrap gap-1.5">
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
                       {msg.actions.map((action) => (
                         <Link
                           key={`${msg.id}-${action.to}-${action.label}`}
                           to={action.to}
                           onClick={() => setOpen(false)}
-                          className="inline-flex items-center gap-1 rounded-full border border-emerald-600 bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white"
+                          className="inline-flex items-center gap-1 border border-emerald-700 bg-emerald-700 px-2.5 py-1 text-[11px] font-bold text-white"
                         >
                           {action.label}
                           <ArrowRight className="h-3 w-3" />
@@ -156,13 +147,13 @@ export function SmartAssistant() {
             </div>
 
             {/* Quick prompts */}
-            <div className="flex gap-1.5 overflow-x-auto border-t border-zinc-100 px-3 py-2 dark:border-zinc-800/80">
+            <div className="flex gap-1.5 overflow-x-auto border-t border-zinc-300 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-zinc-900">
               {QUICK_PROMPTS.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
                   onClick={() => sendMessage(prompt)}
-                  className="shrink-0 rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                  className="shrink-0 border border-zinc-300 bg-zinc-100 px-2 py-1 text-[10px] font-semibold text-zinc-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
                 >
                   {prompt}
                 </button>
@@ -172,22 +163,22 @@ export function SmartAssistant() {
             {/* Input */}
             <form
               onSubmit={handleSubmit}
-              className="safe-area-bottom flex items-center gap-2 border-t border-zinc-200 px-3 py-2.5 dark:border-zinc-800"
+              className="safe-area-bottom flex items-center gap-2 border-t border-zinc-300 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-zinc-900"
             >
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask e.g. SSC photo size..."
-                className="min-w-0 flex-1 rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-sm text-zinc-950 outline-none focus:border-emerald-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                placeholder="Type query (e.g. SSC photo size)"
+                className="min-w-0 flex-1 border border-zinc-400 bg-white px-2.5 py-1.5 text-sm text-zinc-950 outline-none focus:border-emerald-700 dark:border-zinc-600 dark:bg-zinc-950 dark:text-zinc-100"
               />
               <button
                 type="submit"
                 disabled={!input.trim()}
                 aria-label="Send message"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white disabled:opacity-40"
+                className="flex h-8 w-8 shrink-0 items-center justify-center bg-emerald-700 text-white disabled:opacity-40"
               >
-                <Send className="h-4 w-4" />
+                <Send className="h-3.5 w-3.5" />
               </button>
             </form>
           </div>

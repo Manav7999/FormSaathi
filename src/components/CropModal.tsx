@@ -32,27 +32,25 @@ export function CropModal({
   }, []);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-0 backdrop-blur-sm sm:items-center sm:p-6">
-      <div className="flex w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-zinc-800 bg-zinc-950 text-zinc-50 sm:rounded-2xl">
-        {/* Top bar */}
-        <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-3 sm:px-5">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-0 sm:items-center sm:p-6">
+      <div className="flex w-full max-w-2xl flex-col overflow-hidden border-2 border-zinc-700 bg-zinc-950 text-zinc-50">
+        <div className="flex items-center justify-between bg-emerald-700 px-4 py-2.5">
           <div>
-            <h3 className="text-sm font-semibold sm:text-base">{title}</h3>
-            <p className="text-xs text-zinc-400">
-              Drag to align &amp; pinch/slide to zoom. Aspect ratio locked to portal spec.
+            <h3 className="text-xs font-bold uppercase tracking-wide sm:text-sm">{title}</h3>
+            <p className="text-[11px] text-emerald-100">
+              Drag &amp; zoom to align inside the frame. Aspect ratio locked.
             </p>
           </div>
           <button
             type="button"
             onClick={onCancel}
             aria-label="Close crop modal"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-400"
+            className="border border-emerald-500 p-1 text-white"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Crop canvas */}
         <div className="relative h-[55vh] max-h-[440px] min-h-[280px] w-full bg-zinc-900">
           <Cropper
             image={imageUrl}
@@ -66,8 +64,7 @@ export function CropModal({
           />
         </div>
 
-        {/* Controls */}
-        <div className="flex flex-col gap-3 border-t border-zinc-800 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="flex flex-col gap-3 border-t border-zinc-700 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-1 items-center gap-2.5">
             <ZoomOut className="h-4 w-4 shrink-0 text-zinc-400" />
             <input
@@ -77,7 +74,7 @@ export function CropModal({
               step={0.05}
               value={zoom}
               onChange={(e) => setZoom(Number(e.target.value))}
-              className="h-1.5 w-full cursor-pointer accent-emerald-500"
+              className="h-1.5 w-full cursor-pointer accent-emerald-600"
               aria-label="Zoom level"
             />
             <ZoomIn className="h-4 w-4 shrink-0 text-zinc-400" />
@@ -88,7 +85,7 @@ export function CropModal({
                 setZoom(1);
               }}
               title="Reset crop"
-              className="ml-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-700 text-zinc-300"
+              className="ml-1 flex h-8 w-8 shrink-0 items-center justify-center border border-zinc-600 text-zinc-200"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -98,7 +95,7 @@ export function CropModal({
             <button
               type="button"
               onClick={onCancel}
-              className="flex-1 rounded-xl border border-zinc-700 px-4 py-2.5 text-sm font-medium text-zinc-300 transition sm:flex-none sm:py-2"
+              className="flex-1 border border-zinc-600 px-4 py-2 text-xs font-bold uppercase text-zinc-200 sm:flex-none"
             >
               Cancel
             </button>
@@ -107,7 +104,7 @@ export function CropModal({
               onClick={() => {
                 if (croppedPixels) onConfirm(croppedPixels);
               }}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition sm:flex-none sm:py-2"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 bg-emerald-700 px-4 py-2 text-xs font-bold uppercase text-white sm:flex-none"
             >
               <Check className="h-4 w-4" />
               Apply Crop

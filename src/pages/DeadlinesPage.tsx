@@ -1,13 +1,5 @@
 import { useMemo, useState } from 'react';
-import {
-  BellRing,
-  CalendarDays,
-  List,
-  Plus,
-  RefreshCw,
-  Search,
-  Trash2,
-} from 'lucide-react';
+import { BellRing, CalendarDays, List, Plus, RefreshCw, Search, Trash2 } from 'lucide-react';
 import {
   DEADLINE_CATEGORIES,
   formatIndianDate,
@@ -50,20 +42,21 @@ export function DeadlinesPage() {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return deadlines.filter((item) => {
-      if (category === 'Saved' && !bookmarks.includes(item.id)) return false;
-      if (category !== 'All' && category !== 'Saved' && item.category !== category) return false;
-      if (!q) return true;
-      return (
-        item.examName.toLowerCase().includes(q) ||
-        item.conductingBody.toLowerCase().includes(q) ||
-        item.qualification.toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q)
-      );
-    }).sort((a, b) => a.lastDate.localeCompare(b.lastDate));
+    return deadlines
+      .filter((item) => {
+        if (category === 'Saved' && !bookmarks.includes(item.id)) return false;
+        if (category !== 'All' && category !== 'Saved' && item.category !== category) return false;
+        if (!q) return true;
+        return (
+          item.examName.toLowerCase().includes(q) ||
+          item.conductingBody.toLowerCase().includes(q) ||
+          item.qualification.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q)
+        );
+      })
+      .sort((a, b) => a.lastDate.localeCompare(b.lastDate));
   }, [deadlines, category, search, bookmarks]);
 
-  // Group by Month-Year for calendar timeline view
   const groupedByMonth = useMemo(() => {
     const map = new Map<string, typeof filtered>();
     for (const item of filtered) {
@@ -77,108 +70,92 @@ export function DeadlinesPage() {
   }, [filtered]);
 
   return (
-    <div className="space-y-6 pb-8">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50">
-            Exam &amp; Scholarship Deadlines
-          </h1>
-          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-            Upcoming Indian exams, scholarships &amp; internships.
-          </p>
-          {lastUpdated && (
-            <button
-              type="button"
-              onClick={() => void refresh()}
-              className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400"
-            >
-              <RefreshCw className={`h-3 w-3 ${refreshing ? 'animate-spin' : ''}`} />
-              Updated:{' '}
-              {new Date(lastUpdated).toLocaleDateString('en-IN', {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric',
-              })}
-            </button>
-          )}
+    <div className="space-y-4 pb-6">
+      <section className="portal-panel">
+        <div className="portal-header-bar flex flex-wrap items-center justify-between gap-2">
+          <span>Exam, Scholarship &amp; Internship Deadlines</span>
+          <div className="flex items-center gap-2">
+            {lastUpdated && (
+              <button
+                type="button"
+                onClick={() => void refresh()}
+                className="inline-flex items-center gap-1 border border-emerald-400 px-2 py-0.5 text-[10px] font-bold uppercase text-white"
+              >
+                <RefreshCw className={`h-3 w-3 ${refreshing ? 'animate-spin' : ''}`} />
+                Updated{' '}
+                {new Date(lastUpdated).toLocaleDateString('en-IN', {
+                  day: '2-digit',
+                  month: 'short',
+                })}
+              </button>
+            )}
+          </div>
         </div>
 
-        {/* View toggle */}
-        <div className="inline-flex self-start rounded-xl border border-zinc-200 bg-white p-1 dark:border-zinc-800 dark:bg-zinc-900">
-          <button
-            type="button"
-            onClick={() => setViewMode('list')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-              viewMode === 'list'
-                ? 'bg-zinc-950 text-white dark:bg-zinc-50 dark:text-zinc-950'
-                : 'text-zinc-600 dark:text-zinc-400'
-            }`}
-          >
-            <List className="h-3.5 w-3.5" />
-            Cards
-          </button>
-          <button
-            type="button"
-            onClick={() => setViewMode('calendar')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-              viewMode === 'calendar'
-                ? 'bg-zinc-950 text-white dark:bg-zinc-50 dark:text-zinc-950'
-                : 'text-zinc-600 dark:text-zinc-400'
-            }`}
-          >
-            <CalendarDays className="h-3.5 w-3.5" />
-            Timeline
-          </button>
-        </div>
-      </div>
+        <div className="space-y-3 p-3.5 sm:p-4">
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+              <input
+                type="text"
+                placeholder="Search exam name, board, or qualification..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="w-full border border-zinc-400 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-emerald-700 dark:border-zinc-600 dark:bg-zinc-950 dark:text-zinc-100"
+              />
+            </div>
 
-      {/* Search & Category Pills */}
-      <div className="space-y-3 rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/70">
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
-          <input
-            type="text"
-            placeholder="Search exam name, board, or qualification (e.g. 12th Pass, Banking, UPSC)..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2.5 pl-10 pr-4 text-sm outline-none focus:border-emerald-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
-          />
-        </div>
+            <div className="inline-flex self-start border border-zinc-400 dark:border-zinc-600">
+              <button
+                type="button"
+                onClick={() => setViewMode('list')}
+                className={`inline-flex items-center gap-1 px-3 py-2 text-xs font-bold uppercase ${
+                  viewMode === 'list' ? 'bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950' : ''
+                }`}
+              >
+                <List className="h-3.5 w-3.5" />
+                Grid
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('calendar')}
+                className={`inline-flex items-center gap-1 border-l border-zinc-400 px-3 py-2 text-xs font-bold uppercase dark:border-zinc-600 ${
+                  viewMode === 'calendar' ? 'bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950' : ''
+                }`}
+              >
+                <CalendarDays className="h-3.5 w-3.5" />
+                Month
+              </button>
+            </div>
+          </div>
 
-        <div className="flex flex-wrap gap-2">
-          {(['All', ...DEADLINE_CATEGORIES, 'Saved'] as CategoryFilter[]).map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setCategory(cat)}
-              className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition ${
-                category === cat
-                  ? 'border-emerald-500 bg-emerald-600 text-white'
-                  : 'border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300'
-              }`}
-            >
-              {cat === 'Saved' && <BellRing className="h-3 w-3" />}
-              {cat}
-              {cat === 'Saved' && bookmarks.length > 0 ? ` (${bookmarks.length})` : ''}
-            </button>
-          ))}
+          <div className="flex flex-wrap gap-1.5">
+            {(['All', ...DEADLINE_CATEGORIES, 'Saved'] as CategoryFilter[]).map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setCategory(cat)}
+                className={`inline-flex items-center gap-1 border px-2.5 py-1 text-[11px] font-bold uppercase ${
+                  category === cat
+                    ? 'border-emerald-700 bg-emerald-700 text-white'
+                    : 'border-zinc-400 bg-zinc-50 text-zinc-800 dark:border-zinc-600 dark:bg-zinc-950 dark:text-zinc-200'
+                }`}
+              >
+                {cat === 'Saved' && <BellRing className="h-3 w-3" />}
+                {cat}
+                {cat === 'Saved' && bookmarks.length > 0 ? ` (${bookmarks.length})` : ''}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* Results */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-zinc-300 bg-white px-6 py-12 text-center dark:border-zinc-700 dark:bg-zinc-900/40">
-          <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
-            No deadlines match this filter.
-          </p>
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-            {category === 'Saved'
-              ? 'Click "Remind Me" on any exam card to save it.'
-              : 'Try clearing your search query or switching categories.'}
-          </p>
+        <div className="portal-panel px-6 py-10 text-center text-xs text-zinc-600 dark:text-zinc-400">
+          No deadlines found for this filter.
         </div>
       ) : viewMode === 'list' ? (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-3 md:grid-cols-2">
           {filtered.map((item) => (
             <DeadlineCard
               key={item.id}
@@ -189,14 +166,13 @@ export function DeadlinesPage() {
           ))}
         </div>
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-4">
           {groupedByMonth.map(([monthLabel, monthItems]) => (
-            <div key={monthLabel} className="space-y-3">
-              <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                <CalendarDays className="h-4 w-4" />
-                {monthLabel}
-              </h2>
-              <div className="grid gap-4 md:grid-cols-2">
+            <div key={monthLabel} className="space-y-2.5">
+              <div className="bg-zinc-900 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white">
+                {monthLabel} ({monthItems.length})
+              </div>
+              <div className="grid gap-3 md:grid-cols-2">
                 {monthItems.map((item) => (
                   <DeadlineCard
                     key={item.id}
@@ -211,55 +187,54 @@ export function DeadlinesPage() {
         </div>
       )}
 
-      {/* Personal local reminder notes */}
-      <section className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/70">
-        <h2 className="text-sm font-bold text-zinc-950 dark:text-zinc-50">
-          My Personal Reminders
-        </h2>
+      {/* Personal Reminders Box */}
+      <section className="portal-panel">
+        <div className="portal-header-bar bg-zinc-900">Personal Reminder Notes</div>
+        <div className="p-3.5 sm:p-4">
+          <form onSubmit={handleAddReminder} className="flex flex-col gap-2 sm:flex-row">
+            <input
+              type="text"
+              placeholder="e.g. Download SSC Admit Card"
+              value={remTitle}
+              onChange={(e) => setRemTitle(e.target.value)}
+              className="flex-1 border border-zinc-400 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-700 dark:border-zinc-600 dark:bg-zinc-950 dark:text-zinc-100"
+            />
+            <input
+              type="date"
+              value={remDate}
+              onChange={(e) => setRemDate(e.target.value)}
+              className="w-full border border-zinc-400 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-700 sm:w-auto dark:border-zinc-600 dark:bg-zinc-950 dark:text-zinc-100"
+            />
+            <button
+              type="submit"
+              className="inline-flex items-center justify-center gap-1.5 bg-emerald-700 px-4 py-2 text-xs font-bold uppercase text-white"
+            >
+              <Plus className="h-4 w-4" />
+              Add Note
+            </button>
+          </form>
 
-        <form onSubmit={handleAddReminder} className="mt-4 flex flex-col gap-2 sm:flex-row">
-          <input
-            type="text"
-            placeholder="e.g. Download SSC Admit Card"
-            value={remTitle}
-            onChange={(e) => setRemTitle(e.target.value)}
-            className="flex-1 rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-sm outline-none focus:border-emerald-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
-          />
-          <input
-            type="date"
-            value={remDate}
-            onChange={(e) => setRemDate(e.target.value)}
-            className="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-sm outline-none focus:border-emerald-500 sm:w-auto dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
-          />
-          <button
-            type="submit"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-zinc-950 px-4 py-2 text-sm font-semibold text-white dark:bg-zinc-50 dark:text-zinc-950"
-          >
-            <Plus className="h-4 w-4" />
-            Add
-          </button>
-        </form>
-
-        {reminders.length > 0 && (
-          <ul className="mt-4 divide-y divide-zinc-100 dark:divide-zinc-800/80">
-            {reminders.map((rem) => (
-              <li key={rem.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
-                <div>
-                  <p className="font-medium text-zinc-900 dark:text-zinc-100">{rem.title}</p>
-                  <p className="text-xs text-zinc-500">{formatIndianDate(rem.date)}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setReminders(removeCustomReminder(rem.id))}
-                  aria-label="Delete reminder"
-                  className="rounded-lg p-1.5 text-zinc-400"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
+          {reminders.length > 0 && (
+            <ul className="mt-3 divide-y divide-zinc-200 border border-zinc-300 dark:divide-zinc-800 dark:border-zinc-700">
+              {reminders.map((rem) => (
+                <li key={rem.id} className="flex items-center justify-between gap-3 px-3 py-2 text-xs">
+                  <div>
+                    <p className="font-bold text-zinc-900 dark:text-zinc-100">{rem.title}</p>
+                    <p className="text-[11px] text-zinc-500">{formatIndianDate(rem.date)}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setReminders(removeCustomReminder(rem.id))}
+                    aria-label="Delete reminder"
+                    className="border border-zinc-400 p-1 text-zinc-600 dark:border-zinc-600 dark:text-zinc-300"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </section>
     </div>
   );

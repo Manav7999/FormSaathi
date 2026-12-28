@@ -117,34 +117,24 @@ export function PdfToolsPage() {
   const totalInputBytes = items.reduce((sum, i) => sum + i.sizeBytes, 0);
 
   return (
-    <div className="space-y-6 pb-8">
-      <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50">
-          PDF Merge &amp; Compress
-        </h1>
-        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-          Combine marksheets, caste certificates, or ID proof photos into a single portal-ready PDF.
-        </p>
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-12">
-        {/* Left: Upload + Queue */}
-        <div className="space-y-4 lg:col-span-7">
+    <div className="grid gap-4 pb-6 lg:grid-cols-12">
+      <section className="portal-panel lg:col-span-7">
+        <div className="portal-header-bar bg-zinc-900">1. Add PDFs or Images to Merge</div>
+        <div className="space-y-3 p-3.5 sm:p-4">
           <Dropzone
             accept="application/pdf,image/*"
             multiple
-            title="Add PDFs or Images to Merge"
-            subtitle="Select multiple JPG, PNG, or PDF files (marksheets, Aadhaar, certificates)"
+            title="Select Marksheets, ID Proofs or PDFs"
+            subtitle="Supports multiple JPG, PNG, and PDF files"
             onFilesSelected={handleFilesSelected}
             compact={items.length > 0}
           />
 
           {items.length > 0 && (
-            <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/70">
-              <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3 text-xs dark:border-zinc-800">
-                <span className="font-semibold text-zinc-800 dark:text-zinc-200">
-                  {items.length} file{items.length === 1 ? '' : 's'} queued • Total{' '}
-                  {formatBytesToKB(totalInputBytes)}
+            <div className="border border-zinc-300 dark:border-zinc-700">
+              <div className="flex items-center justify-between border-b border-zinc-300 bg-zinc-100 px-3 py-2 text-xs dark:border-zinc-700 dark:bg-zinc-800">
+                <span className="font-bold">
+                  {items.length} file{items.length === 1 ? '' : 's'} ({formatBytesToKB(totalInputBytes)})
                 </span>
                 <button
                   type="button"
@@ -152,27 +142,22 @@ export function PdfToolsPage() {
                     setItems([]);
                     setResult(null);
                   }}
-                  className="font-medium text-red-600 dark:text-red-400"
+                  className="font-bold text-red-700 underline dark:text-red-400"
                 >
-                  Clear all
+                  Clear All
                 </button>
               </div>
-              <ul className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
+              <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
                 {items.map((item, idx) => (
-                  <li
-                    key={item.id}
-                    className="flex items-center justify-between gap-3 px-4 py-3 text-sm"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                        {item.kind === 'pdf' ? (
-                          <FileText className="h-4 w-4 text-emerald-500" />
-                        ) : (
-                          <FileImage className="h-4 w-4 text-emerald-500" />
-                        )}
-                      </span>
+                  <li key={item.id} className="flex items-center justify-between gap-2 px-3 py-2 text-xs">
+                    <div className="flex min-w-0 items-center gap-2">
+                      {item.kind === 'pdf' ? (
+                        <FileText className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
+                      ) : (
+                        <FileImage className="h-4 w-4 shrink-0 text-zinc-700 dark:text-zinc-300" />
+                      )}
                       <div className="min-w-0">
-                        <p className="truncate font-medium text-zinc-900 dark:text-zinc-100">
+                        <p className="truncate font-bold text-zinc-900 dark:text-zinc-100">
                           {item.name}
                         </p>
                         <p className="font-mono text-[11px] text-zinc-500">
@@ -187,26 +172,26 @@ export function PdfToolsPage() {
                         onClick={() => moveItem(idx, -1)}
                         disabled={idx === 0}
                         aria-label="Move up"
-                        className="rounded-lg p-2 text-zinc-500 disabled:opacity-30"
+                        className="border border-zinc-300 p-1.5 disabled:opacity-30 dark:border-zinc-700"
                       >
-                        <ArrowUp className="h-4 w-4" />
+                        <ArrowUp className="h-3.5 w-3.5" />
                       </button>
                       <button
                         type="button"
                         onClick={() => moveItem(idx, 1)}
                         disabled={idx === items.length - 1}
                         aria-label="Move down"
-                        className="rounded-lg p-2 text-zinc-500 disabled:opacity-30"
+                        className="border border-zinc-300 p-1.5 disabled:opacity-30 dark:border-zinc-700"
                       >
-                        <ArrowDown className="h-4 w-4" />
+                        <ArrowDown className="h-3.5 w-3.5" />
                       </button>
                       <button
                         type="button"
                         onClick={() => removeItem(item.id)}
                         aria-label="Remove file"
-                        className="rounded-lg p-2 text-zinc-500"
+                        className="border border-zinc-300 p-1.5 text-red-700 dark:border-zinc-700 dark:text-red-400"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
                   </li>
@@ -216,112 +201,97 @@ export function PdfToolsPage() {
           )}
 
           {error && (
-            <div className="flex items-start gap-2 rounded-2xl border border-red-500/30 bg-red-500/10 p-3.5 text-xs text-red-700 dark:text-red-400">
+            <div className="flex items-start gap-2 border border-red-700 bg-red-50 p-3 text-xs text-red-800 dark:bg-red-950/40 dark:text-red-300">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
         </div>
+      </section>
 
-        {/* Right: Target Limit & Action */}
-        <div className="lg:col-span-5">
-          <div className="rounded-3xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/70">
-            <h2 className="text-sm font-bold text-zinc-950 dark:text-zinc-50">
-              Target Portal Size Limit
-            </h2>
-            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-              Choose the maximum PDF size allowed by your exam portal.
-            </p>
+      <section className="portal-panel lg:col-span-5">
+        <div className="portal-header-bar">2. Select Size Limit &amp; Generate</div>
+        <div className="space-y-4 p-3.5 sm:p-4">
+          <div className="grid grid-cols-2 gap-2">
+            {LIMIT_OPTIONS.map((kb) => (
+              <button
+                key={kb}
+                type="button"
+                onClick={() => setTargetLimitKB(kb)}
+                className={`border py-2 text-xs font-bold uppercase ${
+                  targetLimitKB === kb
+                    ? 'border-emerald-700 bg-emerald-700 text-white'
+                    : 'border-zinc-400 bg-zinc-50 text-zinc-900 dark:border-zinc-600 dark:bg-zinc-950 dark:text-zinc-200'
+                }`}
+              >
+                {kb === 1024 ? '1 MB' : `${kb} KB`}
+              </button>
+            ))}
+          </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-2">
-              {LIMIT_OPTIONS.map((kb) => (
-                <button
-                  key={kb}
-                  type="button"
-                  onClick={() => setTargetLimitKB(kb)}
-                  className={`rounded-xl border px-3 py-2.5 text-sm font-semibold transition ${
-                    targetLimitKB === kb
-                      ? 'border-emerald-600 bg-emerald-600 text-white'
-                      : 'border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300'
+          <button
+            type="button"
+            disabled={items.length === 0 || processing}
+            onClick={handleProcess}
+            className="inline-flex w-full items-center justify-center gap-2 bg-zinc-950 px-4 py-2.5 text-xs font-bold uppercase text-white disabled:opacity-45 dark:bg-zinc-100 dark:text-zinc-950"
+          >
+            {processing ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Processing PDF...
+              </>
+            ) : (
+              <>
+                <FileText className="h-4 w-4" />
+                Merge &amp; Compress PDF
+              </>
+            )}
+          </button>
+
+          {result && (
+            <div className="space-y-2.5 border border-zinc-300 bg-zinc-50 p-3 text-xs dark:border-zinc-700 dark:bg-zinc-950">
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold uppercase ${
+                    result.meetsTarget ? 'bg-emerald-700 text-white' : 'bg-red-700 text-white'
                   }`}
                 >
-                  {kb === 1024 ? '1 MB' : `${kb} KB`}
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              disabled={items.length === 0 || processing}
-              onClick={handleProcess}
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              {processing ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Merging &amp; Compressing...
-                </>
-              ) : (
-                <>
-                  <FileText className="h-4 w-4" />
-                  Merge &amp; Compress PDF
-                </>
-              )}
-            </button>
-
-            {result && (
-              <div className="mt-5 space-y-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950/70">
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`inline-flex items-center gap-1.5 text-xs font-bold ${
-                      result.meetsTarget
-                        ? 'text-emerald-700 dark:text-emerald-400'
-                        : 'text-amber-700 dark:text-amber-400'
-                    }`}
-                  >
-                    {result.meetsTarget ? (
-                      <>
-                        <CheckCircle2 className="h-4 w-4" />
-                        Under {targetLimitKB === 1024 ? '1 MB' : `${targetLimitKB} KB`} Limit ✓
-                      </>
-                    ) : (
-                      <>
-                        <AlertCircle className="h-4 w-4" />
-                        Slightly Over Target
-                      </>
-                    )}
-                  </span>
-                  <span className="font-mono text-[11px] text-zinc-500">
-                    {result.pageCount} page{result.pageCount === 1 ? '' : 's'}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between font-mono text-xs">
-                  <span className="text-zinc-500">
-                    Before: {formatBytesToKB(result.originalBytes)}
-                  </span>
-                  <span className="font-bold text-zinc-900 dark:text-zinc-100">
-                    After: {formatBytesToKB(result.outputBytes)}
-                  </span>
-                </div>
-
-                <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {result.note}
-                </p>
-
-                <button
-                  type="button"
-                  onClick={handleDownload}
-                  className="inline-flex w-full min-w-0 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white transition"
-                >
-                  <Download className="h-4 w-4 shrink-0" />
-                  <span className="truncate">Download Compressed PDF</span>
-                </button>
+                  {result.meetsTarget ? (
+                    <>
+                      <CheckCircle2 className="h-3 w-3" /> Within Limit
+                    </>
+                  ) : (
+                    <>
+                      <AlertCircle className="h-3 w-3" /> Over Limit
+                    </>
+                  )}
+                </span>
+                <span className="font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
+                  {result.pageCount} Page{result.pageCount === 1 ? '' : 's'}
+                </span>
               </div>
-            )}
-          </div>
+
+              <p className="font-mono">
+                {formatBytesToKB(result.originalBytes)} →{' '}
+                <strong className="text-emerald-800 dark:text-emerald-400">
+                  {formatBytesToKB(result.outputBytes)}
+                </strong>
+              </p>
+
+              <p className="text-[11px] text-zinc-600 dark:text-zinc-400">{result.note}</p>
+
+              <button
+                type="button"
+                onClick={handleDownload}
+                className="inline-flex w-full items-center justify-center gap-2 bg-emerald-700 px-4 py-2 text-xs font-bold uppercase text-white"
+              >
+                <Download className="h-4 w-4" />
+                Download Compressed PDF
+              </button>
+            </div>
+          )}
         </div>
-      </div>
+      </section>
     </div>
   );
 }
