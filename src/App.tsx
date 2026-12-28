@@ -4,6 +4,7 @@ import { ArrowUp } from 'lucide-react';
 import { getStoredTheme, setStoredTheme, type ThemeMode } from './lib/storage';
 import { Header } from './components/Header';
 import { MobileNav } from './components/MobileNav';
+import { SmartAssistant } from './components/SmartAssistant';
 import { HomePage } from './pages/HomePage';
 import { ResizerPage } from './pages/ResizerPage';
 import { PdfToolsPage } from './pages/PdfToolsPage';
@@ -66,6 +67,7 @@ export function App() {
         </footer>
 
         <MobileNav />
+        <SmartAssistant />
       </div>
     </BrowserRouter>
   );
