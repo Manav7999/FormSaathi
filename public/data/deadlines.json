@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T20:14:29.986Z",
+  "lastUpdated": "2027-01-02T06:57:51.709Z",
   "source": "FormSaathi Auto-Updater (GitHub Actions)",
   "items": [
     {
@@ -12,7 +12,7 @@
       "qualification": "Class 11 to PhD Students",
       "officialUrl": "https://scholarships.gov.in",
       "feeSummary": "Free Application",
-      "lastCheckedAt": "2027-01-01T20:13:55.864Z",
+      "lastCheckedAt": "2027-01-02T06:57:17.148Z",
       "portalAvailable": false
     },
     {
@@ -27,7 +27,7 @@
       "feeSummary": "₹100 (SC/ST/Women Exempt)",
       "vacancies": "39,000+ Posts",
       "presetId": "ssc-cgl-chsl",
-      "lastCheckedAt": "2027-01-01T20:14:03.865Z",
+      "lastCheckedAt": "2027-01-02T06:57:25.150Z",
       "portalAvailable": true
     },
     {
@@ -42,8 +42,8 @@
       "feeSummary": "₹750 (SC/ST/PwBD Nil)",
       "vacancies": "8,500+ Posts",
       "presetId": "ibps-sbi",
-      "lastCheckedAt": "2027-01-01T20:14:05.938Z",
-      "portalAvailable": false
+      "lastCheckedAt": "2027-01-02T06:57:26.174Z",
+      "portalAvailable": true
     },
     {
       "id": "niti-aayog-intern",
@@ -55,7 +55,7 @@
       "qualification": "UG (4th sem+) / PG / Research Scholars",
       "officialUrl": "https://workforindia.niti.gov.in",
       "feeSummary": "Free • Unpaid Govt Certificate",
-      "lastCheckedAt": "2027-01-01T20:14:07.064Z",
+      "lastCheckedAt": "2027-01-02T06:57:27.169Z",
       "portalAvailable": true
     },
     {
@@ -70,7 +70,7 @@
       "feeSummary": "₹850 (SC/ST/PwBD ₹175)",
       "vacancies": "1,250 Posts",
       "presetId": "ibps-sbi",
-      "lastCheckedAt": "2027-01-01T20:14:08.071Z",
+      "lastCheckedAt": "2027-01-02T06:57:28.850Z",
       "portalAvailable": true
     },
     {
@@ -83,7 +83,7 @@
       "qualification": "UG / PG Students (All Streams)",
       "officialUrl": "https://internship.aicte-india.org",
       "feeSummary": "Free • Stipend up to ₹15,000/mo",
-      "lastCheckedAt": "2027-01-01T20:14:08.992Z",
+      "lastCheckedAt": "2027-01-02T06:57:29.865Z",
       "portalAvailable": true
     },
     {
@@ -98,7 +98,7 @@
       "feeSummary": "₹500 (MP Reserved ₹250)",
       "vacancies": "280+ Posts",
       "presetId": "mppsc",
-      "lastCheckedAt": "2027-01-01T20:14:16.993Z",
+      "lastCheckedAt": "2027-01-02T06:57:37.865Z",
       "portalAvailable": true
     },
     {
@@ -111,7 +111,7 @@
       "qualification": "OBC / EBC / DNT Students (Class 9–12)",
       "officialUrl": "https://yet.nta.ac.in",
       "feeSummary": "Free • Up to ₹1.25 Lakh/yr",
-      "lastCheckedAt": "2027-01-01T20:14:17.695Z",
+      "lastCheckedAt": "2027-01-02T06:57:38.647Z",
       "portalAvailable": true
     },
     {
@@ -126,7 +126,7 @@
       "feeSummary": "₹500 (Refundable ₹400 after CBT)",
       "vacancies": "11,558 Posts",
       "presetId": "rrb-ntpc",
-      "lastCheckedAt": "2027-01-01T20:14:18.821Z",
+      "lastCheckedAt": "2027-01-02T06:57:40.201Z",
       "portalAvailable": false
     },
     {
@@ -141,7 +141,7 @@
       "feeSummary": "₹125 (SC/ST ₹65)",
       "vacancies": "411 Posts",
       "presetId": "uppsc",
-      "lastCheckedAt": "2027-01-01T20:14:20.110Z",
+      "lastCheckedAt": "2027-01-02T06:57:41.607Z",
       "portalAvailable": false
     },
     {
@@ -156,7 +156,7 @@
       "feeSummary": "₹100 (SC/ST/Women Exempt)",
       "vacancies": "1,000+ Expected",
       "presetId": "upsc-cse",
-      "lastCheckedAt": "2027-01-01T20:14:21.970Z",
+      "lastCheckedAt": "2027-01-02T06:57:43.590Z",
       "portalAvailable": true
     },
     {
@@ -171,7 +171,7 @@
       "feeSummary": "₹100 (SC/ST/Women Exempt)",
       "vacancies": "3,700+ Expected",
       "presetId": "ssc-cgl-chsl",
-      "lastCheckedAt": "2027-01-01T20:14:29.970Z",
+      "lastCheckedAt": "2027-01-02T06:57:51.590Z",
       "portalAvailable": true
     }
   ]
